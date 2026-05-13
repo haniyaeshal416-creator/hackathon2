@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grooming Lab | Modern Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        /* AI Chat Widget Custom Styles */
+        #chat-window { display: none; }
+        .chat-open { display: flex !important; flex-direction: column; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- 1. NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-black text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-widest text-amber-500">THE GROOMING LAB</h1>
+            <div class="hidden md:flex space-x-6 uppercase text-sm font-semibold">
+                <a href="#home" class="hover:text-amber-500">Home</a>
+                <a href="#services" class="hover:text-amber-500">Services</a>
+                <a href="#gallery" class="hover:text-amber-500">Gallery</a>
+                <a href="#about" class="hover:text-amber-500">About</a>
+                <a href="#book" class="bg-amber-600 px-4 py-2 rounded text-white hover:bg-amber-700 transition">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-center text-white px-4">
+        <div>
+            <h2 class="text-5xl md:text-7xl mb-4 italic">Precision & Style</h2>
+            <p class="text-xl md:text-2xl mb-8 font-light max-w-2xl mx-auto text-stone-300">Experience the art of traditional barbering combined with modern styling techniques.</p>
+            <a href="#book" class="inline-block border-2 border-amber-500 text-amber-500 px-8 py-3 text-lg font-bold hover:bg-amber-500 hover:text-black transition">SECURE YOUR CHAIR</a>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES SECTION -->
+    <section id="services" class="py-20 container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-2">Our Services</h2>
+            <div class="h-1 w-20 bg-amber-600 mx-auto"></div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="bg-white p-6 shadow-md border-l-4 border-amber-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold">Signature Haircut</h3>
+                    <span class="text-amber-600 font-bold">$35</span>
+                </div>
+                <p class="text-stone-500">Includes consultation, wash, precision cut, and styling.</p>
+            </div>
+            <div class="bg-white p-6 shadow-md border-l-4 border-amber-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold">Beard Sculpting</h3>
+                    <span class="text-amber-600 font-bold">$25</span>
+                </div>
+                <p class="text-stone-500">Trimming, lining, and hot towel treatment with beard oil finish.</p>
+            </div>
+            <div class="bg-white p-6 shadow-md border-l-4 border-amber-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold">Full Face Shave</h3>
+                    <span class="text-amber-600 font-bold">$40</span>
+                </div>
+                <p class="text-stone-500">Traditional straight razor shave with premium lathers.</p>
+            </div>
+            <div class="bg-white p-6 shadow-md border-l-4 border-amber-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold">The Royal Combo</h3>
+                    <span class="text-amber-600 font-bold text-xl">$65</span>
+                </div>
+                <p class="text-stone-500 font-semibold italic text-amber-700">Package: Haircut + Beard + Gold Mask</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BOOK APPOINTMENT -->
+    <section id="book" class="py-20 bg-stone-900 text-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-10 italic">Book Appointment</h2>
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-stone-800 p-8 rounded-lg shadow-2xl">
+                <div>
+                    <label class="block mb-2 text-sm">Select Service</label>
+                    <select class="w-full bg-stone-700 p-3 rounded border border-stone-600 focus:outline-none focus:border-amber-500">
+                        <option>Haircut</option>
+                        <option>Beard Trim</option>
+                        <option>The Royal Combo</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Preferred Date</label>
+                    <input type="date" class="w-full bg-stone-700 p-3 rounded border border-stone-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Preferred Time</label>
+                    <input type="time" class="w-full bg-stone-700 p-3 rounded border border-stone-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Your Name</label>
+                    <input type="text" placeholder="John Doe" class="w-full bg-stone-700 p-3 rounded border border-stone-600 focus:outline-none">
+                </div>
+                <button class="md:col-span-2 bg-amber-600 py-4 font-bold rounded hover:bg-amber-700 transition uppercase tracking-widest">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 4. GALLERY -->
+    <section id="gallery" class="py-20 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12">The Lookbook</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <img src="https://images.unsplash.com/photo-1621605815841-aa897bd4893d?auto=format&fit=crop&q=80&w=500" class="rounded hover:opacity-75 transition cursor-pointer h-64 w-full object-cover shadow-lg" alt="Cut 1">
+            <img src="https://images.unsplash.com/photo-1593702295094-ada34bed074a?auto=format&fit=crop&q=80&w=500" class="rounded hover:opacity-75 transition cursor-pointer h-64 w-full object-cover shadow-lg" alt="Cut 2">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=500" class="rounded hover:opacity-75 transition cursor-pointer h-64 w-full object-cover shadow-lg" alt="Cut 3">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=500" class="rounded hover:opacity-75 transition cursor-pointer h-64 w-full object-cover shadow-lg" alt="Cut 4">
+        </div>
+    </section>
+
+    <!-- 6. ABOUT SECTION -->
+    <section id="about" class="py-20 bg-amber-50">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1512690196252-751d38785002?auto=format&fit=crop&q=80&w=800" class="rounded-lg shadow-xl" alt="Owner">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-bold mb-6 italic">Our Story</h2>
+                <p class="text-stone-600 leading-relaxed mb-6">
+                    Founded in 2018, The Grooming Lab was born from a passion for the classic barber shop culture. We believe every man deserves a sanctuary where they can get a sharp cut and a great conversation. Our master barbers bring over 15 years of combined experience to every chair.
+                </p>
+                <div class="flex gap-4">
+                    <div class="text-center p-4 bg-white shadow rounded">
+                        <h4 class="text-2xl font-bold text-amber-600">10k+</h4>
+                        <p class="text-xs">Happy Clients</p>
+                    </div>
+                    <div class="text-center p-4 bg-white shadow rounded">
+                        <h4 class="text-2xl font-bold text-amber-600">5</h4>
+                        <p class="text-xs">Awards Won</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT FOOTER -->
+    <footer class="bg-black text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-12 text-center md:text-left border-b border-stone-800 pb-12">
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-amber-500 uppercase tracking-widest">Visit Us</h3>
+                <p>123 Barber Street</p>
+                <p>Gentleman's District, NY 10001</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-amber-500 uppercase tracking-widest">Contact</h3>
+                <p>Phone: (555) 012-3456</p>
+                <p>WhatsApp: Click to Chat</p>
+                <p>Email: style@groominglab.com</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-amber-500 uppercase tracking-widest">Hours</h3>
+                <p>Mon - Fri: 9am - 8pm</p>
+                <p>Sat: 10am - 6pm</p>
+                <p>Sun: Closed</p>
+            </div>
+        </div>
+        <p class="text-center mt-8 text-stone-500 text-sm">© 2024 The Grooming Lab. All Rights Reserved.</p>
+    </footer>
+
+    <!-- AI ASSISTANT CHAT WIDGET -->
+    <div class="fixed bottom-6 right-6 z-[100]">
+        <!-- Chat Toggle Button -->
+        <button id="chat-toggle" class="bg-amber-600 hover:bg-amber-700 text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110">
+            <i class="fas fa-robot text-2xl"></i>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="absolute bottom-20 right-0 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden">
+            <!-- Header -->
+            <div class="bg-stone-900 p-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="font-bold tracking-tight">LAB ASSISTANT</span>
+                </div>
+                <button onclick="toggleChat()" class="text-stone-400 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chat-messages" class="h-80 overflow-y-auto p-4 flex flex-col gap-3 bg-stone-50">
+                <div class="bg-white p-3 rounded-lg border border-stone-200 text-sm self-start max-w-[80%]">
+                    Hello! I'm your Grooming Lab AI. Ready to get sharp? I can recommend services or book your chair.
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-3 bg-white border-t border-stone-200 flex gap-2">
+                <input type="text" id="user-input" placeholder="Ask about services or book..." class="flex-1 bg-stone-100 p-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-amber-500">
+                <button onclick="sendMessage()" class="bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+
+        function toggleChat() {
+            chatWindow.classList.toggle('chat-open');
+        }
+
+        document.getElementById('chat-toggle').addEventListener('click', toggleChat);
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // 1. Add User Message to UI
+            appendMessage(text, 'user');
+            userInput.value = '';
+
+            // 2. Call Backend API (Replace URL with your live FastAPI/Server URL)
+            try {
+                const response = await fetch('http://localhost:8000/webhook/web', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sender_id: 'web_user_1', text: text })
+                });
+                const data = await response.json();
+                
+                // 3. Add AI Response to UI
+                setTimeout(() => appendMessage(data.reply, 'ai'), 600);
+            } catch (error) {
+                console.error("Error connecting to AI backend:", error);
+                appendMessage("Sorry, I'm having trouble connecting to the shop. Please try again later!", 'ai');
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const div = document.createElement('div');
+            const isUser = sender === 'user';
+            div.className = `${isUser ? 'bg-amber-600 text-white self-end' : 'bg-white border border-stone-200 text-stone-800 self-start'} p-3 rounded-lg text-sm max-w-[80%] shadow-sm`;
+            div.innerText = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Allow 'Enter' key to send message
+        userInput.addEventListener("keypress", (event) => {
+            if (event.key === "Enter") sendMessage();
+        });
+    </script>
+</body>
+</html>
